@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>布衣神相 · 紫微斗数排盘</title>
+<style>
+:root {
+  --gold: #c9a03a;
+  --gold-light: #e8d090;
+  --gold-dark: #8b6410;
+  --bg: #0f0c08;
+  --bg-card: #1a1612;
+  --bg-form: #221e18;
+  --bg-hover: #2a2620;
+  --text: #e8e0d0;
+  --text2: #b8b0a0;
+  --text3: #807870;
+  --border: rgba(201, 160, 58, 0.15);
+  --border-hover: rgba(201, 160, 58, 0.35);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 20px; }
+
+/* 头部 */
+.header {
+  text-align: center;
+  padding: 30px 0 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.1em;
+}
+.header p {
+  color: var(--text3);
+  font-size: 12px;
+  margin-top: 6px;
+  letter-spacing: 0.2em;
+}
+
+/* 表单 */
+.form-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group label {
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 0.05em;
+}
+.form-group input, .form-group select {
+  background: var(--bg-form);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--gold);
+}
+.form-group select { cursor: pointer; }
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.btn {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #0f0c08;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  letter-spacing: 0.05em;
+}
+.btn:hover { opacity: 0.85; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text2);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-famous {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 10px 16px;
+  font-size: 12px;
+}
+.btn-famous:hover { border-color: var(--gold); color: var(--gold); }
+
+/* 加载 */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--text3);
+  font-size: 14px;
+}
+.spinner {
+  display: inline-block;
+  width: 24px; height: 24px;
+  border: 2px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 结果 */
+.result-section {
+  display: none;
+}
+.result-section.active { display: block; }
+
+/* 宫位网格 */
+.palace-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-bottom: 24px;
+}
+.palace-cell {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  min-height: 100px;
+  transition: border-color 0.2s;
+}
+.palace-cell:hover { border-color: var(--border-hover); }
+.palace-cell.ming { border-color: var(--gold); }
+.palace-cell.daxian { border-color: rgba(201, 160, 58, 0.4); }
+.palace-cell.empty { opacity: 0.6; }
+.palace-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 4px;
+  letter-spacing: 0.05em;
+}
+.palace-stars {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.star-major { color: var(--text); font-weight: 500; }
+.star-lucky { color: #7ec8a0; font-size: 10px; }
+.star-sha { color: #d4786a; font-size: 10px; }
+.star-sihua {
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  margin-left: 2px;
+}
+.sihua-禄 { background: rgba(52, 211, 153, 0.2); color: #34d399; }
+.sihua-权 { background: rgba(96, 165, 250, 0.2); color: #60a5fa; }
+.sihua-科 { background: rgba(250, 204, 21, 0.2); color: #facc15; }
+.sihua-忌 { background: rgba(248, 113, 113, 0.2); color: #f87171; }
+.bright { opacity: 1; }
+.normal { opacity: 0.75; }
+.dim { opacity: 0.45; }
+.palace-tag {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-right: 3px;
+}
+.tag-ming { border: 1px solid var(--gold); color: var(--gold); }
+.tag-daxian { border: 1px solid rgba(201, 160, 58, 0.3); color: rgba(201, 160, 58, 0.6); }
+
+/* 信息面板 */
+.info-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.info-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+.info-label {
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.info-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+/* 格局列表 */
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.05em;
+}
+.patterns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.pattern-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+.pattern-name {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.pattern-desc {
+  font-size: 11px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+.level-excellent .pattern-name { color: #34d399; }
+.level-good .pattern-name { color: #60a5fa; }
+.level-neutral .pattern-name { color: var(--text2); }
+.level-caution .pattern-name { color: #f87171; }
+.level-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-left: 6px;
+}
+
+/* 大限 */
+.daxian-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.daxian-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.daxian-item.current {
+  border-color: var(--gold);
+  background: rgba(201, 160, 58, 0.06);
+}
+.daxian-age { font-size: 11px; color: var(--text3); }
+.daxian-palace { font-size: 13px; font-weight: 500; }
+.daxian-tag { font-size: 9px; color: var(--gold); }
+
+/* 名人下拉 */
+.famous-dropdown {
+  background: var(--bg-form);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
+  display: none;
+}
+.famous-dropdown.active { display: block; }
+.famous-list {
+  max-height: 200px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 4px;
+}
+.famous-item {
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text2);
+  transition: background 0.15s;
+}
+.famous-item:hover { background: var(--bg-hover); color: var(--gold); }
+
+/* 响应式 */
+@media (max-width: 640px) {
+  .palace-grid { grid-template-columns: repeat(3, 1fr); }
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .info-bar { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 页脚 */
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--text3);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 头部 -->
+  <div class="header">
+    <h1>✦ 布衣神相</h1>
+    <p>紫微斗数 · 倪海夏《天纪》体系</p>
+  </div>
+
+  <!-- 表单 -->
+  <div class="form-section">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>出生年</label>
+        <input type="number" id="year" value="2000" min="1900" max="2100">
+      </div>
+      <div class="form-group">
+        <label>月</label>
+        <input type="number" id="month" value="1" min="1" max="12">
+      </div>
+      <div class="form-group">
+        <label>日</label>
+        <input type="number" id="day" value="1" min="1" max="31">
+      </div>
+      <div class="form-group">
+        <label>时 (0-23)</label>
+        <input type="number" id="hour" value="12" min="0" max="23">
+      </div>
+      <div class="form-group">
+        <label>分</label>
+        <input type="number" id="minute" value="0" min="0" max="59">
+      </div>
+      <div class="form-group">
+        <label>性别</label>
+        <select id="gender">
+          <option value="male">男</option>
+          <option value="female">女</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>出生地</label>
+        <input type="text" id="location" value="北京">
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn" onclick="doChart()">✦ 起盘</button>
+      <button class="btn btn-famous" onclick="toggleFamous()">📜 名人命盘</button>
+    </div>
+    <div class="famous-dropdown" id="famousDropdown">
+      <div class="famous-list" id="famousList"></div>
+    </div>
+  </div>
+
+  <!-- 加载 -->
+  <div id="loading" class="loading" style="display:none">
+    <div class="spinner"></div>
+    <div>命盘推算中…</div>
+  </div>
+
+  <!-- 结果 -->
+  <div id="result" class="result-section">
+
+    <!-- 基本信息 -->
+    <div class="info-bar" id="infoBar"></div>
+
+    <!-- 十二宫 -->
+    <div class="section-title">十二宫星曜</div>
+    <div class="palace-grid" id="palaceGrid"></div>
+
+    <!-- 格局 -->
+    <div id="patternsSection" style="display:none">
+      <div class="section-title">命盘格局</div>
+      <div class="patterns-grid" id="patternsGrid"></div>
+    </div>
+
+    <!-- 大限 -->
+    <div id="daxianSection" style="display:none">
+      <div class="section-title">大限历程</div>
+      <div class="daxian-list" id="daxianList"></div>
+    </div>
+  </div>
+
+  <div class="footer">布衣神相 · 基于倪海夏《天纪》体系 · MIT 开源</div>
+</div>
+
+<script>
+const FAMOUS = [
+  { name: '孙中山', y: 1866, m: 11, d: 12, h: 6, g: 'male', desc: '中华民国国父' },
+  { name: '蒋介石', y: 1887, m: 10, d: 31, h: 10, g: 'male', desc: '前中华民国总统' },
+  { name: '毛泽东', y: 1893, m: 12, d: 26, h: 8, g: 'male', desc: '新中国缔造者' },
+  { name: '周恩来', y: 1898, m: 3, d: 5, h: 8, g: 'male', desc: '共和国总理' },
+  { name: '爱因斯坦', y: 1879, m: 3, d: 14, h: 11, g: 'male', desc: '物理学家' },
+  { name: '乔布斯', y: 1955, m: 2, d: 24, h: 19, g: 'male', desc: 'Apple 创始人' },
+  { name: '马云', y: 1964, m: 9, d: 10, h: 14, g: 'male', desc: '阿里巴巴创始人' },
+  { name: '周杰伦', y: 1979, m: 1, d: 18, h: 8, g: 'male', desc: '歌手' },
+  { name: '刘德华', y: 1961, m: 9, d: 27, h: 6, g: 'male', desc: '演员/歌手' },
+  { name: '林志玲', y: 1974, m: 11, d: 29, h: 6, g: 'female', desc: '演员/模特' },
+  { name: '特朗普', y: 1946, m: 6, d: 14, h: 10, g: 'male', desc: '美国前总统' },
+  { name: '马斯克', y: 1971, m: 6, d: 28, h: 7, g: 'male', desc: 'Tesla/SpaceX CEO' },
+  { name: '倪海夏', y: 1954, m: 1, d: 1, h: 6, g: 'male', desc: '中医/紫微大师' },
+];
+
+const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+
+function toggleFamous() {
+  const el = document.getElementById('famousDropdown');
+  el.classList.toggle('active');
+  if (el.classList.contains('active') && !document.getElementById('famousList').children.length) {
+    const list = document.getElementById('famousList');
+    FAMOUS.forEach(f => {
+      const div = document.createElement('div');
+      div.className = 'famous-item';
+      div.innerHTML = `<strong>${f.name}</strong> <span style="color:var(--text3);font-size:10px">${f.y}-${f.m}-${f.d} ${f.desc}</span>`;
+      div.onclick = () => { fillFamous(f); el.classList.remove('active'); };
+      list.appendChild(div);
+    });
+  }
+}
+
+function fillFamous(f) {
+  document.getElementById('year').value = f.y;
+  document.getElementById('month').value = f.m;
+  document.getElementById('day').value = f.d;
+  document.getElementById('hour').value = f.h || 12;
+  document.getElementById('minute').value = 0;
+  document.getElementById('gender').value = f.g;
+  doChart();
+}
+
+async function doChart() {
+  const input = {
+    year: parseInt(document.getElementById('year').value),
+    month: parseInt(document.getElementById('month').value),
+    day: parseInt(document.getElementById('day').value),
+    hour: parseInt(document.getElementById('hour').value),
+    minute: parseInt(document.getElementById('minute').value) || 0,
+    gender: document.getElementById('gender').value,
+    location: document.getElementById('location').value || '北京',
+    isLeapMonth: false,
+  };
+
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('result').classList.remove('active');
+
+  try {
+    const res = await fetch('/api/chart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+    });
+    const data = await res.json();
+
+    if (data.error) throw new Error(data.error);
+    renderResult(data);
+  } catch (e) {
+    alert('排盘失败: ' + e.message);
+  } finally {
+    document.getElementById('loading').style.display = 'none';
+  }
+}
+
+function renderResult(data) {
+  document.getElementById('result').classList.add('active');
+
+  // 基本信息
+  document.getElementById('infoBar').innerHTML = `
+    <div class="info-item">
+      <div class="info-label">命宫</div>
+      <div class="info-value">${BRANCHES[data.mingGongBranch]}宫</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">五行局</div>
+      <div class="info-value">${data.wuxingJuName || data.wuxingJu + '局'}</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">当前年龄</div>
+      <div class="info-value">${data.currentAge}岁</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">空宫数</div>
+      <div class="info-value">${data.palaces.filter(p => !p.stars.some(s => s.type === 'major')).length}/12</div>
+    </div>
+  `;
+
+  // 十二宫（排盘格式：4x3 命盘）
+  // 依照紫微斗数标准棋盘排列
+  const layout = [2,3,4,5,6,7,8,9,10,11,0,1]; // 地支顺序转棋盘位置
+  // 标准棋盘：巳辰卯寅 / 午  丑 / 未  子 / 申酉戌亥
+  const boardOrder = [5,4,3,2, 6,1, 7,0, 8,9,10,11];
+  // 按地支索引排列
+  const byBranch = {};
+  data.palaces.forEach(p => { byBranch[p.branch] = p; });
+  
+  const grid = document.getElementById('palaceGrid');
+  grid.innerHTML = '';
+  
+  boardOrder.forEach(b => {
+    const p = byBranch[b];
+    if (!p) return;
+    const cell = document.createElement('div');
+    cell.className = 'palace-cell';
+    if (p.isMingGong) cell.classList.add('ming');
+    if (p.isCurrentDaXian) cell.classList.add('daxian');
+    
+    const majorStars = p.stars.filter(s => s.type === 'major');
+    const otherStars = p.stars.filter(s => s.type !== 'major');
+    
+    let starHtml = '';
+    if (majorStars.length === 0) {
+      starHtml = '<span style="color:var(--text3);font-size:11px">空宫</span>';
+    } else {
+      starHtml = majorStars.map(s => {
+        let cls = 'star-major ' + (s.brightness || 'normal');
+        let label = s.name;
+        if (s.siHua) {
+          label += `<span class="star-sihua sihua-${s.siHua}">化${s.siHua}</span>`;
+        }
+        return `<div class="${cls}">${label}</div>`;
+      }).join('');
+    }
+    
+    if (otherStars.length > 0) {
+      starHtml += '<div style="margin-top:4px">' + otherStars.map(s => {
+        const cls = s.type === 'sha' ? 'star-sha' : 'star-lucky';
+        return `<span class="${cls}">${s.name}</span>`;
+      }).join(' ') + '</div>';
+    }
+    
+    let tags = '';
+    if (p.isMingGong) tags += '<span class="palace-tag tag-ming">命</span>';
+    if (p.isCurrentDaXian) tags += '<span class="palace-tag tag-daxian">限</span>';
+    
+    cell.innerHTML = `
+      <div class="palace-name">${p.name} ${tags}</div>
+      <div class="palace-stars">${starHtml}</div>
+    `;
+    grid.appendChild(cell);
+  });
+
+  // 格局
+  if (data.patterns && data.patterns.length) {
+    document.getElementById('patternsSection').style.display = 'block';
+    const pg = document.getElementById('patternsGrid');
+    pg.innerHTML = '';
+    data.patterns.forEach(p => {
+      const card = document.createElement('div');
+      card.className = `pattern-card level-${p.level}`;
+      const levelLabel = { excellent: '★ 上吉', good: '● 中吉', neutral: '○ 平', caution: '⚠ 注意' };
+      card.innerHTML = `
+        <div class="pattern-name">${p.name} <span style="font-size:10px;color:var(--text3)">${levelLabel[p.level] || p.level}</span></div>
+        <div class="pattern-desc">${p.description}</div>
+      `;
+      pg.appendChild(card);
+    });
+  } else {
+    document.getElementById('patternsSection').style.display = 'none';
+  }
+
+  // 大限
+  if (data.daXians && data.daXians.length) {
+    document.getElementById('daxianSection').style.display = 'block';
+    const dl = document.getElementById('daxianList');
+    dl.innerHTML = '';
+    data.daXians.forEach(d => {
+      const item = document.createElement('div');
+      item.className = 'daxian-item';
+      const isCurrent = d.startAge <= data.currentAge && d.endAge >= data.currentAge;
+      if (isCurrent) item.classList.add('current');
+      item.innerHTML = `
+        <div>
+          <div class="daxian-palace">${d.palaceName || '?'}</div>
+          <div class="daxian-age">${d.startAge} — ${d.endAge}岁</div>
+        </div>
+        ${isCurrent ? '<div class="daxian-tag">当前</div>' : ''}
+      `;
+      dl.appendChild(item);
+    });
+  } else {
+    document.getElementById('daxianSection').style.display = 'none';
+  }
+
+  // 滚动到结果
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+}
+
+// 回车键起盘
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') doChart();
+});
+
+// 默认自动起盘
+window.onload = () => setTimeout(doChart, 300);
+</script>
+</body>
+</html>

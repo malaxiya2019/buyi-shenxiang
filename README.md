@@ -104,3 +104,49 @@ console.log(NI_HAIXIA_BIO);    // 倪海夏生平简介
 ---
 
 **原项目**：[Renhuai123/ziwei-doushu](https://github.com/Renhuai123/ziwei-doushu) · **线上体验**：[metisziwei.com](https://metisziwei.com)
+
+## CLI 工具
+
+```bash
+# 交互式输入
+npx tsx cli/ziwei.ts
+
+# 命令行参数
+npx tsx cli/ziwei.ts --year 1990 --month 5 --day 15 --hour 10 --gender male
+
+# 查询名人命盘
+npx tsx cli/ziwei.ts --famous
+```
+
+输出示例：
+```
+◆ 命盘基本信息
+  命宫位置: 子宫
+  五行局:   水二局
+  当前年龄: 26岁
+
+◆ 十二宫星曜分布
+  ▶ 命宫    子宫 | 破军 (右弼, 天魁, 红鸾, 咸池, 天德)
+    夫妻    戌宫 | 武曲化禄 (文昌, 铃星) ← 当前大限
+    ...
+
+◆ 命盘格局
+  ★ 铃贪格 [excellent] — 贪狼遇铃星，主突发横财
+  ★ 武贪格 [excellent] — 武曲贪狼，中年后厚积薄发
+  ● 杀破狼 [good]      — 开创闯荡之命格
+  ...
+```
+
+## Web 工具
+
+```bash
+npx tsx server/index.js
+# 访问 http://localhost:3456
+```
+
+暗色主题的响应式页面，支持：
+- 出生信息输入排盘
+- 名人命盘一键查询（倪海夏、乔布斯、马斯克等）
+- 十二宫星曜可视化棋盘
+- 格局自动识别展示
+- 大限历程列表
