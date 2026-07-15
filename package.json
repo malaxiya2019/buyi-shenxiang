@@ -1,0 +1,56 @@
+{
+  "name": "buyi-shenxiang",
+  "version": "1.0.0",
+  "description": "布衣神相 — 紫微斗数排盘引擎。基于倪海夏《天纪》体系，含完整排盘算法、四化系统、格局知识库、合盘分析、古籍原文数据",
+  "type": "module",
+  "main": "./lib/index.ts",
+  "types": "./lib/index.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.ts",
+      "default": "./lib/index.ts"
+    },
+    "./ziwei": {
+      "types": "./lib/ziwei/types.ts",
+      "default": "./lib/ziwei/types.ts"
+    },
+    "./nihai": {
+      "types": "./lib/nihai/index.ts",
+      "default": "./lib/nihai/index.ts"
+    },
+    "./classics": {
+      "types": "./lib/classics/index.ts",
+      "default": "./lib/classics/index.ts"
+    }
+  },
+  "files": [
+    "lib/",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "紫微斗数",
+    "倪海夏",
+    "天纪",
+    "排盘",
+    "ziwei-doushu",
+    "astrology",
+    "chinese-astrology"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "iztro": "^2.5.8",
+    "lunar-javascript": "^1.7.3"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/malaxiya2019/buyi-shenxiang.git"
+  },
+  "homepage": "https://github.com/malaxiya2019/buyi-shenxiang",
+  "bugs": {
+    "url": "https://github.com/malaxiya2019/buyi-shenxiang/issues"
+  }
+}
