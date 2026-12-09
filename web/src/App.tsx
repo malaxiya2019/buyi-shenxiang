@@ -14,6 +14,7 @@ import { PalaceDetail } from './components/PalaceDetail';
 import { PatternList } from './components/PatternList';
 import { DaXianList } from './components/DaXianList';
 import { FamousPicker } from './components/FamousPicker';
+import { InterpretPanel } from './components/InterpretPanel';
 
 const THIS_YEAR = new Date().getFullYear();
 
@@ -88,6 +89,25 @@ export default function App() {
 
   const selectedPalace =
     chart && selected !== null ? chart.palaces.find(p => p.branch === selected) ?? null : null;
+
+  const interpretRequest: ChartRequest | null = chart
+    ? {
+        year: chart.input.year,
+        month: chart.input.month,
+        day: chart.input.day,
+        hour: chart.input.hour,
+        minute: chart.input.minute,
+        gender: chart.input.gender,
+        city: chart.input.city,
+        longitude: chart.input.longitude,
+        trueSolar: chart.input.trueSolar,
+        focusYear: input.focusYear,
+      }
+    : null;
+
+  const chartKey = chart
+    ? `${chart.input.year}-${chart.input.month}-${chart.input.day}-${chart.input.hourIndex}-${chart.input.gender}-${chart.flow?.year ?? ''}`
+    : '';
 
   return (
     <div className="app">
@@ -199,6 +219,10 @@ export default function App() {
             flowName={chart.flow?.yearly?.namesByBranch[selectedPalace.branch]}
             onClose={() => setSelected(null)}
           />
+        )}
+
+        {chart && interpretRequest && (
+          <InterpretPanel request={interpretRequest} chartKey={chartKey} />
         )}
 
         {chart && (

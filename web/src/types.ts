@@ -146,6 +146,18 @@ export interface ChartRequest {
   focusYear?: number;
 }
 
+export interface InterpretRequest extends ChartRequest {
+  question?: string;
+}
+
+export interface AiStatusDto {
+  ok: boolean;
+  model: string;
+  installed?: boolean;
+  models?: string[];
+  error?: string;
+}
+
 export interface CityDto {
   name: string;
   longitude: number;
