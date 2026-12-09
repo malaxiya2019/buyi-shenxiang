@@ -2,6 +2,13 @@ import http from 'http';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import {
+  SYSTEM_PROMPT,
+  buildCompactChart,
+  buildUserMessage,
+  ollamaStatus,
+  streamInterpret,
+} from './interpret.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -100,22 +107,15 @@ function isFile(p) {
   }
 }
 
-async function handleChart(req, res) {
-  const raw = await readBody(req);
-  let input;
-  try {
-    input = JSON.parse(raw);
-  } catch {
-    return json(res, 400, { error: '请求体不是合法 JSON' });
-  }
-
+/** 统一解析出生信息 → 命盘、格局、流年、真太阳时元数据 */
+async function resolveChart(input) {
   const civilYear = Number(input.year);
   const civilMonth = Number(input.month);
   const civilDay = Number(input.day);
   const gender = input.gender === 'female' ? 'female' : 'male';
 
   if (!civilYear || civilYear < 1900 || civilYear > 2100 || !civilMonth || !civilDay) {
-    return json(res, 400, { error: '出生日期不完整或超出支持范围（1900–2100）' });
+    throw new Error('出生日期不完整或超出支持范围（1900–2100）');
   }
 
   // ── 出生钟点：优先精确时间；否则退回到时辰中点 ──
@@ -196,7 +196,7 @@ async function handleChart(req, res) {
     flow = { year: focusYear, error: e?.message || String(e) };
   }
 
-  json(res, 200, {
+  const dto = {
     flow,
     solar,
     input: {
@@ -263,7 +263,85 @@ async function handleChart(req, res) {
       source: p.source,
       conditions: p.conditions,
     })),
+  };
+
+  return { chart, patterns, dto };
+}
+
+async function handleChart(req, res) {
+  const raw = await readBody(req);
+  let input;
+  try {
+    input = JSON.parse(raw);
+  } catch {
+    return json(res, 400, { error: '请求体不是合法 JSON' });
+  }
+  try {
+    const { dto } = await resolveChart(input);
+    json(res, 200, dto);
+  } catch (e) {
+    json(res, 400, { error: e?.message || String(e) });
+  }
+}
+
+/** AI 解读（本地 Ollama，SSE 流式） */
+async function handleInterpret(req, res) {
+  const raw = await readBody(req, 256 * 1024);
+  let input;
+  try {
+    input = JSON.parse(raw);
+  } catch {
+    return json(res, 400, { error: '请求体不是合法 JSON' });
+  }
+
+  const question =
+    typeof input.question === 'string' ? input.question.slice(0, 500).trim() : '';
+
+  let dto;
+  try {
+    ({ dto } = await resolveChart(input));
+  } catch (e) {
+    return json(res, 400, { error: e?.message || String(e) });
+  }
+
+  const chartJson = buildCompactChart(dto);
+  const messages = [
+    { role: 'system', content: SYSTEM_PROMPT },
+    {
+      role: 'user',
+      content: buildUserMessage({
+        question,
+        focusYear: dto.flow?.year,
+        chartJson,
+      }),
+    },
+  ];
+
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-cache, no-transform',
+    Connection: 'keep-alive',
+    'X-Accel-Buffering': 'no',
   });
+  res.flushHeaders?.();
+  res.write(
+    `data: ${JSON.stringify({
+      meta: { model: process.env.OLLAMA_MODEL || 'deepseek-r1:latest', mode: 'local' },
+    })}\n\n`,
+  );
+
+  const controller = new AbortController();
+  req.on('close', () => controller.abort());
+
+  try {
+    await streamInterpret({ messages, res, signal: controller.signal });
+  } catch (e) {
+    if (!res.writableEnded) {
+      res.write(`data: ${JSON.stringify({ error: e?.message || String(e) })}\n\n`);
+    }
+  } finally {
+    if (!res.writableEnded) res.end();
+  }
 }
 
 /** 流年运限：iztro 宫位索引 i 对应地支 (i + 2) % 12 */
@@ -321,6 +399,14 @@ const srv = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/api/cities' && req.method === 'GET') {
       await handleCities(res);
+      return;
+    }
+    if (url.pathname === '/api/ai/status' && req.method === 'GET') {
+      json(res, 200, await ollamaStatus());
+      return;
+    }
+    if (url.pathname === '/api/interpret' && req.method === 'POST') {
+      await handleInterpret(req, res);
       return;
     }
     if (url.pathname === '/api/health') {

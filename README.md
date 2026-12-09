@@ -176,6 +176,30 @@ npm start         # http://localhost:3456（优先 serve web/dist，未构建时
 | `POST /api/chart` | 入参 `{year,month,day,hour,minute,gender,city?,longitude?,trueSolar?,focusYear?}`；也兼容旧的 `hourIndex`（时辰索引 0–12，缺钟点时按其中点计算）。返回 `solar`（校正前后时间、经度差、均时差、是否跨日）与 `flow`（流年运限） |
 | `GET /api/cities` | 省市与经度列表（31 省 335 城） |
 | `GET /api/famous` | 名人命盘列表 |
+| `GET /api/ai/status` | 本地 Ollama 与模型状态 |
+| `POST /api/interpret` | AI 解读，SSE 流式；入参与 `/api/chart` 相同，额外支持 `question` |
 | `GET /api/health` | 健康检查 |
+
+### AI 解读（本地 Ollama）
+
+解读在**本机**完成，命盘与出生信息不会离开设备。依赖：
+
+```bash
+ollama serve                 # 本地服务（默认 127.0.0.1:11434）
+ollama list                  # 确认模型已安装
+```
+
+前端「AI 解读」面板调用 `POST /api/interpret`，服务端用同一个排盘引擎重算命盘，生成精简 `chart_json`（约 1.5–2.5k tokens），再交给本地模型流式输出。
+
+| 环境变量 | 默认值 | 说明 |
+|---|---|---|
+| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434/v1` | OpenAI 兼容接口地址 |
+| `OLLAMA_MODEL` | `deepseek-r1:latest` | 模型名 |
+| `OLLAMA_MAX_TOKENS` | `1800` | 单次输出上限 |
+
+- 系统提示词：`server/prompts/interpret-system.md`（含安全边界与输出结构）
+- 精简规则与流式转发：`server/interpret.js`
+- 8B 级模型约需 6 GB 内存；内存较小的机器建议换 `deepseek-r1:1.5b` 或 `qwen2.5:3b`
+- 解读仅供参考，不构成投资、医疗等决策建议；危机语句由提示词固定处理
 
 前端组件：`App` → `BirthForm` / `ChartBoard`（`PalaceCell` + `CenterPanel`）/ `PalaceDetail` / `PatternList` / `DaXianList` / `FamousPicker`，样式集中在 `web/src/styles.css`。
