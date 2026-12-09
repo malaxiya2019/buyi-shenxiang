@@ -39,16 +39,16 @@ const chart = generateChart({
   year: 1990,
   month: 5,
   day: 15,
-  hour: 10,      // 24 小时制
-  minute: 30,
+  hour: 5,        // 时辰索引：0=早子 … 11=亥，12=晚子时；5 = 巳时（09–11 点）
   gender: 'male', // 'male' | 'female'
-  location: '北京',
-  isLeapMonth: false,
+  city: '北京',    // 可选，出生城市
 });
 
 console.log(chart);
 // 输出：命盘完整数据（12宫位、主星、辅星、四化、大限等）
 ```
+
+> `generateChart` 的 `hour` 是**时辰索引**，不是 0–23 钟点。需要精确到分钟或真太阳时校正时，先在服务端换算成索引再传入（Web 版 `server/index.js` 已内置换算）。
 
 ### 格局识别
 
@@ -137,16 +137,45 @@ npx tsx cli/ziwei.ts --famous
   ...
 ```
 
-## Web 工具
+## Web 工具（React + Vite）
+
+UI 位于 `web/`，是独立构建的前端；`server/index.js` 负责 `/api` 与静态产物。视觉为深色鎏金，十二宫采用传统 4×4 环盘（中宫显示命宫/身宫/五行局/当前大限）。
+
+### 开发
 
 ```bash
-npx tsx server/index.js
-# 访问 http://localhost:3456
+npm run dev:api   # 终端 1：API 服务 http://localhost:3456
+npm run dev       # 终端 2：Vite dev http://localhost:5173（/api 代理到 3456）
 ```
 
-暗色主题的响应式页面，支持：
-- 出生信息输入排盘
-- 名人命盘一键查询（倪海夏、乔布斯、马斯克等）
-- 十二宫星曜可视化棋盘
-- 格局自动识别展示
-- 大限历程列表
+### 构建与运行
+
+```bash
+npm run build     # 输出 web/dist
+npm start         # http://localhost:3456（优先 serve web/dist，未构建时回退旧版 index.html）
+```
+
+### 功能
+
+- 出生信息输入（公历日期 + 时辰 + 精确到分钟的时间；自动处理大小月）
+- 出生地选择（31 省 335 城，来自 `lib/ziwei/cities.ts`）+ **真太阳时校正**：经度差（每度 4 分钟）+ 均时差（NOAA 近似式），可开关
+- 传统 4×4 环盘：宫名、宫干支、主星亮度、四化、辅星、空宫借星、大限区间
+- 点击宫位：高亮三方四正，中宫同时绘出四条方向指示线，下方展开宫位详情（主星、辅星、自化、对宫、流年宫名）
+- 流年切换（‹ 年份 ›）：中宫显示流年干支、流年命宫与流年四化；每宫页脚显示流年宫名，流年命宫带「流」标记
+- 格局列表（按吉凶排序，展开看描述/破格/出处）
+- 大限历程：点击跳到对应宫位，显示本限宫干四化
+- 名人命盘（11 位，来自 `lib/ziwei/famous.ts`；出生地未知，自动关闭真太阳时）
+- 响应式：桌面环形盘，移动端自动压缩字号与间距
+
+> 真太阳时以 **东经 120°（东八区）** 为基准换算，仅适用于中国出生地；校正后可能跨日或跨时辰，结果以命盘与顶部「真太阳时」注记为准。
+
+### API
+
+| 接口 | 说明 |
+|------|------|
+| `POST /api/chart` | 入参 `{year,month,day,hour,minute,gender,city?,longitude?,trueSolar?,focusYear?}`；也兼容旧的 `hourIndex`（时辰索引 0–12，缺钟点时按其中点计算）。返回 `solar`（校正前后时间、经度差、均时差、是否跨日）与 `flow`（流年运限） |
+| `GET /api/cities` | 省市与经度列表（31 省 335 城） |
+| `GET /api/famous` | 名人命盘列表 |
+| `GET /api/health` | 健康检查 |
+
+前端组件：`App` → `BirthForm` / `ChartBoard`（`PalaceCell` + `CenterPanel`）/ `PalaceDetail` / `PatternList` / `DaXianList` / `FamousPicker`，样式集中在 `web/src/styles.css`。

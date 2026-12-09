@@ -3,6 +3,15 @@
   "version": "1.0.0",
   "description": "布衣神相 — 紫微斗数排盘引擎。基于倪海夏《天纪》体系，含完整排盘算法、四化系统、格局知识库、合盘分析、古籍原文数据",
   "type": "module",
+  "scripts": {
+    "dev": "vite --config web/vite.config.ts",
+    "dev:api": "tsx server/index.js",
+    "build": "vite build --config web/vite.config.ts",
+    "typecheck:web": "tsc -p web/tsconfig.json",
+    "preview": "vite preview --config web/vite.config.ts",
+    "start": "tsx server/index.js",
+    "cli": "tsx cli/ziwei.ts"
+  },
   "main": "./lib/index.ts",
   "types": "./lib/index.ts",
   "exports": {
@@ -40,11 +49,17 @@
   "license": "MIT",
   "dependencies": {
     "iztro": "^2.5.8",
-    "lunar-javascript": "^1.7.3"
+    "lunar-javascript": "^1.7.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "tsx": "^4.23.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^8.4.2"
   },
   "repository": {
     "type": "git",

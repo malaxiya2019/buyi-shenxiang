@@ -25,6 +25,9 @@ const C = {
   bgDark:  '\x1b[48;5;235m',
 };
 
+/** 钟点 (0-23) → 时辰索引（generateChart 的 hour 字段是索引，不是钟点） */
+const clockToIndex = (h: number) => (h === 23 ? 12 : Math.floor((h + 1) / 2));
+
 // ─── 交互式输入 ──────────────────────────────────────────
 function ask(query: string): Promise<string> {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
@@ -44,12 +47,12 @@ async function interactiveInput() {
   const year   = parseInt(await ask('出生年 (如 1990): '));
   const month  = parseInt(await ask('出生月 (1-12): '));
   const day    = parseInt(await ask('出生日 (1-31): '));
-  const hour   = parseInt(await ask('出生时 (0-23): '));
+  const hourClock = parseInt(await ask('出生时 (0-23): '));
   const minute = parseInt(await ask('出生分 (0-59, 默认0): ') || '0');
   const gender = (await ask('性别 (male/female): ')).toLowerCase() || 'male';
   const loc    = await ask('出生地 (可选, 如 北京): ');
 
-  return { year, month, day, hour, minute, gender: gender as 'male' | 'female', location: loc || '北京', isLeapMonth: false };
+  return { year, month, day, hour: clockToIndex(hourClock), minute, gender: gender as 'male' | 'female', location: loc || '北京', isLeapMonth: false };
 }
 
 // ─── 命令行参数 ──────────────────────────────────────────
@@ -170,7 +173,7 @@ async function main() {
       year: parseInt(args.year),
       month: parseInt(args.month),
       day: parseInt(args.day),
-      hour: parseInt(args.hour || '12'),
+      hour: clockToIndex(parseInt(args.hour || '12')),
       minute: parseInt(args.minute || '0'),
       gender: (args.gender || 'male') as 'male' | 'female',
       location: args.location || '北京',
