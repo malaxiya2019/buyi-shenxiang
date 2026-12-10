@@ -10,6 +10,7 @@
     "typecheck:web": "tsc -p web/tsconfig.json",
     "preview": "vite preview --config web/vite.config.ts",
     "start": "tsx server/index.js",
+    "test": "tsx --test test/*.test.ts",
     "cli": "tsx cli/ziwei.ts"
   },
   "main": "./lib/index.ts",

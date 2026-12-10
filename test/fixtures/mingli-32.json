@@ -1,0 +1,866 @@
+[
+ {
+  "id": "case_1",
+  "birth": {
+   "raw": "男命：1974年4月28日下午4:40分 出生地点：usa",
+   "gender": "男",
+   "year": 1974,
+   "month": 4,
+   "day": 28,
+   "hour": 16,
+   "minute": 40
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1974,
+    "lunarMonth": 4,
+    "lunarDay": 7,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "甲",
+    "寅"
+   ],
+   "fiveElementsClass": "金四局",
+   "soulBranch": "酉",
+   "bodyBranch": "丑"
+  }
+ },
+ {
+  "id": "case_2",
+  "birth": {
+   "raw": "女命：阳历1981年5月26日凌晨02:17 出生地点：中国香港",
+   "gender": "女",
+   "year": 1981,
+   "month": 5,
+   "day": 26,
+   "hour": 2,
+   "minute": 17
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1981,
+    "lunarMonth": 4,
+    "lunarDay": 23,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "辛",
+    "酉"
+   ],
+   "fiveElementsClass": "水二局",
+   "soulBranch": "辰",
+   "bodyBranch": "午"
+  }
+ },
+ {
+  "id": "case_3",
+  "birth": {
+   "raw": "女命（佩小姐）：1990年05月23日17：30 出生地点：中国大陆",
+   "gender": "女",
+   "year": 1990,
+   "month": 5,
+   "day": 23,
+   "hour": 17,
+   "minute": 30
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1990,
+    "lunarMonth": 4,
+    "lunarDay": 29,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "庚",
+    "午"
+   ],
+   "fiveElementsClass": "水二局",
+   "soulBranch": "申",
+   "bodyBranch": "寅"
+  }
+ },
+ {
+  "id": "case_4",
+  "birth": {
+   "raw": "女命：公历1977年10月26日11时10分 出生地点：malaysia",
+   "gender": "女",
+   "year": 1977,
+   "month": 10,
+   "day": 26,
+   "hour": 11,
+   "minute": 10
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1977,
+    "lunarMonth": 9,
+    "lunarDay": 14,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "丁",
+    "巳"
+   ],
+   "fiveElementsClass": "火六局",
+   "soulBranch": "辰",
+   "bodyBranch": "辰"
+  }
+ },
+ {
+  "id": "case_5",
+  "birth": {
+   "raw": "男命：公历1985年6月29日18时32分（酉时）出生地点：malaysia",
+   "gender": "男",
+   "year": 1985,
+   "month": 6,
+   "day": 29,
+   "hour": 18,
+   "minute": 32
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1985,
+    "lunarMonth": 5,
+    "lunarDay": 12,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "乙",
+    "丑"
+   ],
+   "fiveElementsClass": "水二局",
+   "soulBranch": "酉",
+   "bodyBranch": "卯"
+  }
+ },
+ {
+  "id": "case_6",
+  "birth": {
+   "raw": "男命：公历1983年11月1日（亥时） 出生地点：中国台湾",
+   "gender": "男",
+   "year": 1983,
+   "month": 11,
+   "day": 1,
+   "hour": 21,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1983,
+    "lunarMonth": 9,
+    "lunarDay": 27,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "癸",
+    "亥"
+   ],
+   "fiveElementsClass": "水二局",
+   "soulBranch": "亥",
+   "bodyBranch": "酉"
+  }
+ },
+ {
+  "id": "case_7",
+  "birth": {
+   "raw": "女命公历1984年12月9日（酉时） 出生地点：中国香港",
+   "gender": "女",
+   "year": 1984,
+   "month": 12,
+   "day": 9,
+   "hour": 17,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1984,
+    "lunarMonth": 10,
+    "lunarDay": 17,
+    "isLeap": true
+   },
+   "yearGanzhi": [
+    "甲",
+    "子"
+   ],
+   "fiveElementsClass": "火六局",
+   "soulBranch": "卯",
+   "bodyBranch": "酉"
+  }
+ },
+ {
+  "id": "case_8",
+  "birth": {
+   "raw": "男命公历1981年6月17日（戌时）出生地点：中国香港",
+   "gender": "男",
+   "year": 1981,
+   "month": 6,
+   "day": 17,
+   "hour": 19,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1981,
+    "lunarMonth": 5,
+    "lunarDay": 16,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "辛",
+    "酉"
+   ],
+   "fiveElementsClass": "火六局",
+   "soulBranch": "申",
+   "bodyBranch": "辰"
+  }
+ },
+ {
+  "id": "case_9",
+  "birth": {
+   "raw": "女命：西历1966年10月18日夜晚23:15香港出生",
+   "gender": "女",
+   "year": 1966,
+   "month": 10,
+   "day": 18,
+   "hour": 23,
+   "minute": 15
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1966,
+    "lunarMonth": 9,
+    "lunarDay": 5,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "丙",
+    "午"
+   ],
+   "fiveElementsClass": "木三局",
+   "soulBranch": "戌",
+   "bodyBranch": "戌"
+  }
+ },
+ {
+  "id": "case_10",
+  "birth": {
+   "raw": "男命：西历1962年8月6日已时-农历1962七月初七/巳时",
+   "gender": "男",
+   "year": 1962,
+   "month": 8,
+   "day": 6,
+   "hour": 9,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1962,
+    "lunarMonth": 7,
+    "lunarDay": 7,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "壬",
+    "寅"
+   ],
+   "fiveElementsClass": "金四局",
+   "soulBranch": "卯",
+   "bodyBranch": "丑"
+  }
+ },
+ {
+  "id": "case_11",
+  "birth": {
+   "raw": "男命：西历1986年4月24日晚上9.30亥时",
+   "gender": "男",
+   "year": 1986,
+   "month": 4,
+   "day": 24,
+   "hour": 21,
+   "minute": 30
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1986,
+    "lunarMonth": 3,
+    "lunarDay": 16,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "丙",
+    "寅"
+   ],
+   "fiveElementsClass": "水二局",
+   "soulBranch": "巳",
+   "bodyBranch": "卯"
+  }
+ },
+ {
+  "id": "case_12",
+  "birth": {
+   "raw": "男命，西历1956年3月11日巳时，malaysia出生",
+   "gender": "男",
+   "year": 1956,
+   "month": 3,
+   "day": 11,
+   "hour": 9,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1956,
+    "lunarMonth": 1,
+    "lunarDay": 29,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "丙",
+    "申"
+   ],
+   "fiveElementsClass": "火六局",
+   "soulBranch": "酉",
+   "bodyBranch": "未"
+  }
+ },
+ {
+  "id": "case_13",
+  "birth": {
+   "raw": "女命：西历1978年04月05日17：00-19：00酉时  台湾生",
+   "gender": "女",
+   "year": 1978,
+   "month": 4,
+   "day": 5,
+   "hour": 18,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1978,
+    "lunarMonth": 2,
+    "lunarDay": 28,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "戊",
+    "午"
+   ],
+   "fiveElementsClass": "火六局",
+   "soulBranch": "午",
+   "bodyBranch": "子"
+  }
+ },
+ {
+  "id": "case_14",
+  "birth": {
+   "raw": "女命：西历1958-10-27辰时生  台湾人",
+   "gender": "女",
+   "year": 1958,
+   "month": 10,
+   "day": 27,
+   "hour": 7,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1958,
+    "lunarMonth": 9,
+    "lunarDay": 15,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "戊",
+    "戌"
+   ],
+   "fiveElementsClass": "火六局",
+   "soulBranch": "午",
+   "bodyBranch": "寅"
+  }
+ },
+ {
+  "id": "case_15",
+  "birth": {
+   "raw": "女命：西历2002年6月1日早上08:30辰时  出生于香港",
+   "gender": "女",
+   "year": 2002,
+   "month": 6,
+   "day": 1,
+   "hour": 8,
+   "minute": 30
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 2002,
+    "lunarMonth": 4,
+    "lunarDay": 21,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "壬",
+    "午"
+   ],
+   "fiveElementsClass": "木三局",
+   "soulBranch": "丑",
+   "bodyBranch": "酉"
+  }
+ },
+ {
+  "id": "case_16",
+  "birth": {
+   "raw": "男命：西历1980年7月11日已时  香港出生",
+   "gender": "男",
+   "year": 1980,
+   "month": 7,
+   "day": 11,
+   "hour": 9,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1980,
+    "lunarMonth": 5,
+    "lunarDay": 29,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "庚",
+    "申"
+   ],
+   "fiveElementsClass": "火六局",
+   "soulBranch": "丑",
+   "bodyBranch": "亥"
+  }
+ },
+ {
+  "id": "case_17",
+  "birth": {
+   "raw": "女命：1980年8月24日下午16:30 广东",
+   "gender": "女",
+   "year": 1980,
+   "month": 8,
+   "day": 24,
+   "hour": 16,
+   "minute": 30
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1980,
+    "lunarMonth": 7,
+    "lunarDay": 14,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "庚",
+    "申"
+   ],
+   "fiveElementsClass": "火六局",
+   "soulBranch": "子",
+   "bodyBranch": "辰"
+  }
+ },
+ {
+  "id": "case_18",
+  "birth": {
+   "raw": "男性：生于公元1972年1月8日午时，农历辛亥11月22日午时。于潮汕地区出生。",
+   "gender": "男",
+   "year": 1972,
+   "month": 1,
+   "day": 8,
+   "hour": 12,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1971,
+    "lunarMonth": 11,
+    "lunarDay": 22,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "辛",
+    "亥"
+   ],
+   "fiveElementsClass": "金四局",
+   "soulBranch": "午",
+   "bodyBranch": "午"
+  }
+ },
+ {
+  "id": "case_19",
+  "birth": {
+   "raw": "男命：1961年12月30日 02:00丑",
+   "gender": "男",
+   "year": 1961,
+   "month": 12,
+   "day": 30,
+   "hour": 2,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1961,
+    "lunarMonth": 11,
+    "lunarDay": 23,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "辛",
+    "丑"
+   ],
+   "fiveElementsClass": "木三局",
+   "soulBranch": "亥",
+   "bodyBranch": "丑"
+  }
+ },
+ {
+  "id": "case_20",
+  "birth": {
+   "raw": "女命：1983年10月28日丑时农历：癸亥年九月二十三丑时。",
+   "gender": "女",
+   "year": 1983,
+   "month": 10,
+   "day": 28,
+   "hour": 1,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1983,
+    "lunarMonth": 9,
+    "lunarDay": 23,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "癸",
+    "亥"
+   ],
+   "fiveElementsClass": "木三局",
+   "soulBranch": "酉",
+   "bodyBranch": "亥"
+  }
+ },
+ {
+  "id": "case_21",
+  "birth": {
+   "raw": "坤命：西元1971年4月12日申時生，出生地區：中國",
+   "gender": "女",
+   "year": 1971,
+   "month": 4,
+   "day": 12,
+   "hour": 15,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1971,
+    "lunarMonth": 3,
+    "lunarDay": 17,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "辛",
+    "亥"
+   ],
+   "fiveElementsClass": "火六局",
+   "soulBranch": "申",
+   "bodyBranch": "子"
+  }
+ },
+ {
+  "id": "case_22",
+  "birth": {
+   "raw": "女命：公元1983年3月26日未时，农历1983癸亥年，二月十二日，未时生，北京出世。",
+   "gender": "女",
+   "year": 1983,
+   "month": 3,
+   "day": 26,
+   "hour": 13,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1983,
+    "lunarMonth": 2,
+    "lunarDay": 12,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "癸",
+    "亥"
+   ],
+   "fiveElementsClass": "木三局",
+   "soulBranch": "申",
+   "bodyBranch": "戌"
+  }
+ },
+ {
+  "id": "case_23",
+  "birth": {
+   "raw": "女命：1980年9月21日早上11：25午时，出生malaysia",
+   "gender": "女",
+   "year": 1980,
+   "month": 9,
+   "day": 21,
+   "hour": 11,
+   "minute": 25
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1980,
+    "lunarMonth": 8,
+    "lunarDay": 13,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "庚",
+    "申"
+   ],
+   "fiveElementsClass": "土五局",
+   "soulBranch": "卯",
+   "bodyBranch": "卯"
+  }
+ },
+ {
+  "id": "case_24",
+  "birth": {
+   "raw": "男命：2007年1月31日0900巳时，malaysia出生。",
+   "gender": "男",
+   "year": 2007,
+   "month": 1,
+   "day": 31,
+   "hour": 9,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 2006,
+    "lunarMonth": 12,
+    "lunarDay": 13,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "丙",
+    "戌"
+   ],
+   "fiveElementsClass": "火六局",
+   "soulBranch": "申",
+   "bodyBranch": "午"
+  }
+ },
+ {
+  "id": "case_25",
+  "birth": {
+   "raw": "坤造：广东出生 西历1951年11月14日巳时",
+   "gender": "女",
+   "year": 1951,
+   "month": 11,
+   "day": 14,
+   "hour": 9,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1951,
+    "lunarMonth": 10,
+    "lunarDay": 16,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "辛",
+    "卯"
+   ],
+   "fiveElementsClass": "金四局",
+   "soulBranch": "午",
+   "bodyBranch": "辰"
+  }
+ },
+ {
+  "id": "case_26",
+  "birth": {
+   "raw": "女命：西历1987年7月5日午时，香港出生",
+   "gender": "女",
+   "year": 1987,
+   "month": 7,
+   "day": 5,
+   "hour": 12,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1987,
+    "lunarMonth": 6,
+    "lunarDay": 10,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "丁",
+    "卯"
+   ],
+   "fiveElementsClass": "木三局",
+   "soulBranch": "丑",
+   "bodyBranch": "丑"
+  }
+ },
+ {
+  "id": "case_27",
+  "birth": {
+   "raw": "男命：西历1983年4月21日上午6-7时，日本宫崎县出生",
+   "gender": "男",
+   "year": 1983,
+   "month": 4,
+   "day": 21,
+   "hour": 6,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1983,
+    "lunarMonth": 3,
+    "lunarDay": 9,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "癸",
+    "亥"
+   ],
+   "fiveElementsClass": "金四局",
+   "soulBranch": "丑",
+   "bodyBranch": "未"
+  }
+ },
+ {
+  "id": "case_28",
+  "birth": {
+   "raw": "男命：西元1993年4月8日23:34子时，新加坡出生",
+   "gender": "男",
+   "year": 1993,
+   "month": 4,
+   "day": 8,
+   "hour": 23,
+   "minute": 34
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1993,
+    "lunarMonth": 3,
+    "lunarDay": 17,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "癸",
+    "酉"
+   ],
+   "fiveElementsClass": "土五局",
+   "soulBranch": "辰",
+   "bodyBranch": "辰"
+  }
+ },
+ {
+  "id": "case_29",
+  "birth": {
+   "raw": "乾造：西历1988年1月10日早上8时12分，马来西亚出生",
+   "gender": "男",
+   "year": 1988,
+   "month": 1,
+   "day": 10,
+   "hour": 8,
+   "minute": 12
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1987,
+    "lunarMonth": 11,
+    "lunarDay": 21,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "丁",
+    "卯"
+   ],
+   "fiveElementsClass": "土五局",
+   "soulBranch": "申",
+   "bodyBranch": "辰"
+  }
+ },
+ {
+  "id": "case_30",
+  "birth": {
+   "raw": "男命：西历1973年8月24日00:35子时，马来西亚出生",
+   "gender": "男",
+   "year": 1973,
+   "month": 8,
+   "day": 24,
+   "hour": 0,
+   "minute": 35
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1973,
+    "lunarMonth": 7,
+    "lunarDay": 26,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "癸",
+    "丑"
+   ],
+   "fiveElementsClass": "木三局",
+   "soulBranch": "申",
+   "bodyBranch": "申"
+  }
+ },
+ {
+  "id": "case_31",
+  "birth": {
+   "raw": "女命：西历1988年2月15日16:50申时，台湾出生",
+   "gender": "女",
+   "year": 1988,
+   "month": 2,
+   "day": 15,
+   "hour": 16,
+   "minute": 50
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1987,
+    "lunarMonth": 12,
+    "lunarDay": 28,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "丁",
+    "卯"
+   ],
+   "fiveElementsClass": "火六局",
+   "soulBranch": "巳",
+   "bodyBranch": "酉"
+  }
+ },
+ {
+  "id": "case_32",
+  "birth": {
+   "raw": "男命：西元1970年7月22日申时，北京出生",
+   "gender": "男",
+   "year": 1970,
+   "month": 7,
+   "day": 22,
+   "hour": 15,
+   "minute": 0
+  },
+  "expected": {
+   "lunar": {
+    "lunarYear": 1970,
+    "lunarMonth": 6,
+    "lunarDay": 20,
+    "isLeap": false
+   },
+   "yearGanzhi": [
+    "庚",
+    "戌"
+   ],
+   "fiveElementsClass": "土五局",
+   "soulBranch": "亥",
+   "bodyBranch": "卯"
+  }
+ }
+]
