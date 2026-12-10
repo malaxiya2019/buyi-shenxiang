@@ -14,9 +14,14 @@ const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '�
 const BRIGHTNESS = { bright: '庙旺', normal: '平', dim: '落陷' };
 const PATTERN_LEVEL = { excellent: '上吉', good: '中吉', neutral: '平', caution: '须留意' };
 
-const OLLAMA_BASE = (process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434/v1').replace(/\/+$/, '');
+// 使用原生 /api 接口：OpenAI 兼容层无法设置 num_ctx，默认 4096 会截断提示词
+const OLLAMA_ORIGIN = (process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434')
+  .replace(/\/+$/, '')
+  .replace(/\/v1$/, '');
 const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'deepseek-r1:latest';
 const OLLAMA_MAX_TOKENS = Number(process.env.OLLAMA_MAX_TOKENS || 1800);
+/** 上下文窗口：提示词 + chart_json 约 3–4k tokens，留出输出空间 */
+const OLLAMA_NUM_CTX = Number(process.env.OLLAMA_NUM_CTX || 8192);
 
 /** DTO → 精简 chart_json（约 1.5–2.5k tokens） */
 export function buildCompactChart(dto) {
@@ -99,16 +104,19 @@ export function buildUserMessage({ question, focusYear, chartJson }) {
 /** 检查本地 Ollama 是否可用 */
 export async function ollamaStatus() {
   try {
-    const r = await fetch(`${OLLAMA_BASE}/models`, {
+    const r = await fetch(`${OLLAMA_ORIGIN}/api/tags`, {
       signal: AbortSignal.timeout(2000),
     });
     if (!r.ok) return { ok: false, model: OLLAMA_MODEL, error: `HTTP ${r.status}` };
     const data = await r.json();
-    const models = (data.data || []).map(m => m.id);
+    const models = (data.models || []).map(m => m.name);
+    const installed =
+      models.includes(OLLAMA_MODEL) ||
+      models.some(name => name === `${OLLAMA_MODEL}:latest`);
     return {
       ok: true,
       model: OLLAMA_MODEL,
-      installed: models.includes(OLLAMA_MODEL),
+      installed,
       models,
     };
   } catch (e) {
@@ -120,24 +128,27 @@ export async function ollamaStatus() {
   }
 }
 
-/** 调用 Ollama OpenAI 兼容接口，并把增量转发为 SSE */
+/** 调用 Ollama 原生 /api/chat（可控制 num_ctx），把增量转发为 SSE */
 export async function streamInterpret({ messages, res, signal }) {
   let upstream;
   try {
-    upstream = await fetch(`${OLLAMA_BASE}/chat/completions`, {
+    upstream = await fetch(`${OLLAMA_ORIGIN}/api/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: OLLAMA_MODEL,
         messages,
         stream: true,
-        temperature: 0.5,
-        max_tokens: OLLAMA_MAX_TOKENS,
+        options: {
+          num_ctx: OLLAMA_NUM_CTX,
+          num_predict: OLLAMA_MAX_TOKENS,
+          temperature: 0.5,
+        },
       }),
       signal,
     });
   } catch (e) {
-    throw new Error(`无法连接本地 Ollama（${OLLAMA_BASE}）：${e?.message || e}`);
+    throw new Error(`无法连接本地 Ollama（${OLLAMA_ORIGIN}）：${e?.message || e}`);
   }
 
   if (!upstream.ok || !upstream.body) {
@@ -158,29 +169,25 @@ export async function streamInterpret({ messages, res, signal }) {
 
     for (const raw of lines) {
       const line = raw.trim();
-      if (!line.startsWith('data:')) continue;
-      const payload = line.slice(5).trim();
-      if (!payload) continue;
-      if (payload === '[DONE]') {
-        res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
-        return;
-      }
+      if (!line) continue;
+      let j;
       try {
-        const j = JSON.parse(payload);
-        const delta = j.choices?.[0]?.delta;
-        if (delta?.reasoning) {
-          res.write(`data: ${JSON.stringify({ thinking: true })}\n\n`);
-        }
-        if (delta?.content) {
-          res.write(`data: ${JSON.stringify({ delta: delta.content })}\n\n`);
-        }
-        if (j.choices?.[0]?.finish_reason) {
-          res.write(
-            `data: ${JSON.stringify({ done: true, reason: j.choices[0].finish_reason })}\n\n`,
-          );
-        }
+        j = JSON.parse(line);
       } catch {
-        /* 忽略无法解析的行 */
+        continue;
+      }
+      if (j.error) throw new Error(String(j.error));
+      if (j.message?.thinking) {
+        res.write(`data: ${JSON.stringify({ thinking: true })}\n\n`);
+      }
+      if (j.message?.content) {
+        res.write(`data: ${JSON.stringify({ delta: j.message.content })}\n\n`);
+      }
+      if (j.done) {
+        res.write(
+          `data: ${JSON.stringify({ done: true, reason: j.done_reason || 'stop' })}\n\n`,
+        );
+        return;
       }
     }
   }

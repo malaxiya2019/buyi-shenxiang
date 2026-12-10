@@ -193,9 +193,10 @@ ollama list                  # 确认模型已安装
 
 | 环境变量 | 默认值 | 说明 |
 |---|---|---|
-| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434/v1` | OpenAI 兼容接口地址 |
+| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Ollama 地址（旧的 `/v1` 结尾配置会自动兼容） |
 | `OLLAMA_MODEL` | `deepseek-r1:latest` | 模型名 |
-| `OLLAMA_MAX_TOKENS` | `1800` | 单次输出上限 |
+| `OLLAMA_MAX_TOKENS` | `1800` | 单次输出上限（`num_predict`） |
+| `OLLAMA_NUM_CTX` | `8192` | 上下文窗口，需容纳提示词 + chart_json + 输出 |
 
 - 系统提示词：`server/prompts/interpret-system.md`（含安全边界与输出结构）
 - 精简规则与流式转发：`server/interpret.js`
